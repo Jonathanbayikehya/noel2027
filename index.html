@@ -1,682 +1,933 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Joyeux Noël &amp; Bonne Année 2027</title>
-    
-    <!-- Google Fonts : Cormorant Garamond & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        crimsonDark: '#2B0303',
-                        crimsonDeep: '#4A0404',
-                        rubyVelvet: '#7F1D1D',
-                        rubyRich: '#991B1B',
-                        gold: '#D4AF37',
-                        goldBright: '#F59E0B',
-                        goldLight: '#FDE68A',
-                        ivory: '#FAF9F6'
-                    },
-                    fontFamily: {
-                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Joyeux Noël &amp; Bonne Année 2027</title>
 
-    <style>
-        /* Fond festif rouge rubis et bordeaux velours */
-        body {
-            background: radial-gradient(circle at 50% 0%, #991B1B 0%, #5C0A0A 50%, #2B0303 100%);
-            color: #FAF9F6;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-        /* Texte doré lumineux */
-        .text-gold-gradient {
-            background: linear-gradient(135deg, #FFFBEB 0%, #FDE68A 35%, #F59E0B 70%, #D4AF37 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
         }
+      }
+    }
+  </script>
 
-        /* Carte principale velours rouge & bordure or */
-        .luxury-card {
-            background: linear-gradient(155deg, rgba(127, 29, 29, 0.72) 0%, rgba(43, 3, 3, 0.88) 100%);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 2px solid rgba(253, 230, 138, 0.5);
-            box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.85),
-                        inset 0 0 35px rgba(245, 158, 11, 0.16);
-        }
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-        /* Bouton doré lumineux et tactile */
-        .btn-gold {
-            background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 55%, #D4AF37 100%);
-            color: #2B0303;
-            box-shadow: 0 10px 28px rgba(245, 158, 11, 0.4);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .btn-gold:active {
-            transform: scale(0.97);
-        }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(220, 38, 38, 0.55) 0%, transparent 55%),
+        radial-gradient(circle at 15% 85%, rgba(212, 175, 55, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(185, 28, 28, 0.45) 0%, transparent 50%),
+        linear-gradient(165deg, #6b0808 0%, #3d0303 45%, #160101 100%);
+      color: #FFFDF7;
+      overflow-x: hidden;
+      position: relative;
+    }
 
-        /* Balancement doux des boules de Noël dorées */
-        @keyframes swingSlow {
-            0%, 100% { transform: rotate(-3.5deg); }
-            50% { transform: rotate(3.5deg); }
-        }
-        @keyframes swingFast {
-            0%, 100% { transform: rotate(3deg); }
-            50% { transform: rotate(-3deg); }
-        }
-        .ornament-left {
-            transform-origin: top center;
-            animation: swingSlow 5s ease-in-out infinite;
-        }
-        .ornament-right {
-            transform-origin: top center;
-            animation: swingFast 4.2s ease-in-out infinite;
-        }
+    /* Rayons lumineux festifs en arrière-plan */
+    .festive-rays {
+      position: fixed;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140vw;
+      height: 140vw;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(253, 224, 71, 0.05) 15deg, transparent 30deg, rgba(253, 224, 71, 0.05) 45deg, transparent 60deg);
+      animation: slowSpin 55s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes slowSpin {
+      100% { transform: translateX(-50%) rotate(360deg); }
+    }
 
-        /* Pulsation visuelle pour guider l'œil vers le bouton vocal / cadeau */
-        @keyframes softPulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(253, 230, 138, 0.65); }
-            50% { box-shadow: 0 0 0 14px rgba(253, 230, 138, 0); }
-        }
-        .pulse-guide {
-            animation: softPulse 2.2s infinite;
-        }
+    /* Texte Or Métallique */
+    .gold-text {
+      background: linear-gradient(180deg, #FFFBEB 0%, #FDE047 35%, #D4AF37 70%, #92400E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.55));
+    }
 
-        /* Ondes sonores animées quand la voix parle */
-        @keyframes waveBounce {
-            0%, 100% { transform: scaleY(0.35); }
-            50% { transform: scaleY(1); }
-        }
-        .sound-bar {
-            transform-origin: bottom;
-            animation: waveBounce 0.65s ease-in-out infinite;
-        }
-        .sound-paused .sound-bar {
-            animation: none;
-            transform: scaleY(0.4);
-        }
-    </style>
+    /* Carte principale */
+    .card-festive {
+      background: linear-gradient(155deg, rgba(136, 14, 14, 0.90) 0%, rgba(69, 6, 6, 0.95) 55%, rgba(36, 2, 2, 0.98) 100%);
+      border: 2px solid rgba(253, 224, 71, 0.55);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.78),
+        inset 0 0 40px rgba(212, 175, 55, 0.16);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Boules d'or suspendues en haut */
+    .ornament-wrap {
+      position: fixed;
+      top: 0;
+      z-index: 8;
+      pointer-events: none;
+      transform-origin: top center;
+    }
+    .ornament-string {
+      width: 2px;
+      margin: 0 auto;
+      background: linear-gradient(to bottom, rgba(253, 224, 71, 0.25), #FDE047);
+    }
+    .ornament-cap {
+      width: 14px;
+      height: 8px;
+      margin: 0 auto;
+      background: linear-gradient(90deg, #78350F, #FDE047, #78350F);
+      border-radius: 3px 3px 0 0;
+    }
+    .gold-ball {
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 28%, #FFFBEB 0%, #FDE047 22%, #D4AF37 60%, #78350F 100%);
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.6),
+        0 0 22px rgba(253, 224, 71, 0.45),
+        inset -5px -6px 12px rgba(92, 45, 8, 0.75);
+      position: relative;
+    }
+    .gold-ball::after {
+      content: "";
+      position: absolute;
+      top: 16%;
+      left: 20%;
+      width: 26%;
+      height: 16%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.8);
+      transform: rotate(-28deg);
+    }
+
+    @keyframes swayLeft {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+    @keyframes swayRight {
+      0%, 100% { transform: rotate(5deg); }
+      50% { transform: rotate(-5deg); }
+    }
+    .sway-a { animation: swayLeft 4.2s ease-in-out infinite; }
+    .sway-b { animation: swayRight 5s ease-in-out infinite; }
+
+    /* Boules d'or qui survolent partout */
+    .floating-gold-orb {
+      position: fixed;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 30%, #FFFBEB 0%, #FDE047 28%, #D4AF37 65%, #78350F 100%);
+      box-shadow: 0 0 18px rgba(253, 224, 71, 0.55), inset -3px -4px 8px rgba(92, 45, 8, 0.7);
+      pointer-events: none;
+      z-index: 3;
+      animation: orbFloat var(--dur, 9s) ease-in-out infinite alternate;
+    }
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(0.95); }
+      50% { transform: translate(var(--dx, 25px), var(--dy, -30px)) scale(1.06); }
+      100% { transform: translate(calc(var(--dx, 25px) * -0.7), calc(var(--dy, -30px) * 0.8)) scale(0.96); }
+    }
+
+    /* Fleurs de Noël qui bougent partout */
+    .floating-flower {
+      position: fixed;
+      pointer-events: none;
+      z-index: 4;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+      animation: flowerDance var(--fdur, 7s) ease-in-out infinite alternate;
+    }
+    @keyframes flowerDance {
+      0% { transform: translate(0, 0) rotate(-14deg) scale(0.92); }
+      50% { transform: translate(var(--fdx, 20px), var(--fdy, -22px)) rotate(14deg) scale(1.1); }
+      100% { transform: translate(calc(var(--fdx, 20px) * -0.8), calc(var(--fdy, -22px) * 0.6)) rotate(-8deg) scale(0.96); }
+    }
+
+    /* Père Noël et ses cerfs qui traversent le ciel */
+    .sleigh-sky {
+      position: fixed;
+      top: 7%;
+      left: -420px;
+      z-index: 6;
+      pointer-events: none;
+      animation: santaFly 19s linear infinite;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65));
+    }
+    @keyframes santaFly {
+      0% {
+        transform: translateX(0) translateY(18px) rotate(-3deg);
+        opacity: 0;
+      }
+      6% { opacity: 1; }
+      35% { transform: translateX(45vw) translateY(-14px) rotate(1deg); }
+      70% { transform: translateX(95vw) translateY(10px) rotate(-2deg); }
+      94% { opacity: 1; }
+      100% {
+        transform: translateX(calc(100vw + 480px)) translateY(-16px) rotate(2deg);
+        opacity: 0;
+      }
+    }
+
+    /* Sapins de Noël en bas de l'écran */
+    .trees-ground {
+      position: fixed;
+      bottom: -6px;
+      left: 0;
+      right: 0;
+      z-index: 5;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 4px;
+    }
+
+    /* Pulsation bouton vocal */
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(253, 224, 71, 0.75); }
+      50% { transform: scale(1.03); box-shadow: 0 0 0 18px rgba(253, 224, 71, 0); }
+    }
+    .btn-pulse { animation: pulseGlow 2.1s infinite; }
+
+    /* Onde sonore */
+    .wave-bar {
+      width: 5px;
+      height: 18px;
+      background: #450a0a;
+      border-radius: 99px;
+      animation: wave 0.75s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; height: 26px; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; height: 14px; }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; height: 22px; }
+    @keyframes wave {
+      0%, 100% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1.25); }
+    }
+
+    /* Étoiles qui scintillent sur les sapins */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    .twinkle { animation: twinkle 1.8s ease-in-out infinite; transform-origin: center; }
+
+    /* Pied de page festif */
+    .footer-chic {
+      background: linear-gradient(180deg, rgba(45, 3, 3, 0.72) 0%, rgba(18, 1, 1, 0.94) 100%);
+      border-top: 1px solid rgba(253, 224, 71, 0.35);
+      backdrop-filter: blur(8px);
+    }
+  </style>
 </head>
-<body class="font-sans antialiased select-none flex flex-col justify-between relative">
+<body class="font-sans antialiased selection:bg-amber-400 selection:text-red-950">
 
-    <!-- Pluie de paillettes d'or en arrière-plan -->
-    <canvas id="goldCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+  <!-- Rayons lumineux -->
+  <div class="festive-rays" aria-hidden="true"></div>
 
-    <!-- Boules de Noël Dorées 3D Suspendues en Haut -->
-    <div class="fixed top-0 left-0 right-0 pointer-events-none z-10 flex justify-between px-4 sm:px-14 overflow-hidden h-40">
-        <!-- Boule Dorée Gauche -->
-        <div class="ornament-left flex flex-col items-center">
-            <div class="w-[2px] h-12 sm:h-16 bg-gradient-to-b from-goldLight to-gold"></div>
-            <svg class="w-14 h-16 sm:w-16 sm:h-20 drop-shadow-[0_12px_18px_rgba(0,0,0,0.75)]" viewBox="0 0 80 100" fill="none">
-                <defs>
-                    <radialGradient id="goldOrbGrad" cx="32%" cy="28%" r="70%">
-                        <stop offset="0%" stop-color="#FFFBEB"/>
-                        <stop offset="25%" stop-color="#FDE68A"/>
-                        <stop offset="62%" stop-color="#D4AF37"/>
-                        <stop offset="100%" stop-color="#78350F"/>
-                    </radialGradient>
-                </defs>
-                <circle cx="40" cy="7" r="4.5" stroke="#FDE68A" stroke-width="2.2"/>
-                <rect x="33" y="11" width="14" height="8" rx="2" fill="#D4AF37" stroke="#FDE68A" stroke-width="1"/>
-                <circle cx="40" cy="54" r="34" fill="url(#goldOrbGrad)"/>
-                <path d="M11 48 Q40 62 69 48" stroke="#FFFBEB" stroke-opacity="0.55" stroke-width="1.6" fill="none"/>
-                <ellipse cx="28" cy="38" rx="7" ry="11" transform="rotate(-25 28 38)" fill="#FFFFFF" fill-opacity="0.5"/>
-            </svg>
-        </div>
+  <!-- Neige blanche + paillettes d'or (Canvas) -->
+  <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-2" aria-hidden="true"></canvas>
 
-        <!-- Boule Dorée Droite -->
-        <div class="ornament-right flex flex-col items-center">
-            <div class="w-[2px] h-14 sm:h-20 bg-gradient-to-b from-goldLight to-gold"></div>
-            <svg class="w-14 h-16 sm:w-16 sm:h-20 drop-shadow-[0_12px_18px_rgba(0,0,0,0.75)]" viewBox="0 0 80 100" fill="none">
-                <circle cx="40" cy="7" r="4.5" stroke="#FDE68A" stroke-width="2.2"/>
-                <rect x="33" y="11" width="14" height="8" rx="2" fill="#D4AF37" stroke="#FDE68A" stroke-width="1"/>
-                <circle cx="40" cy="54" r="34" fill="url(#goldOrbGrad)"/>
-                <path d="M11 48 Q40 62 69 48" stroke="#FFFBEB" stroke-opacity="0.55" stroke-width="1.6" fill="none"/>
-                <ellipse cx="28" cy="38" rx="7" ry="11" transform="rotate(-25 28 38)" fill="#FFFFFF" fill-opacity="0.5"/>
-            </svg>
-        </div>
+  <!-- Père Noël sur son traîneau tiré par ses cerfs -->
+  <div class="sleigh-sky" aria-hidden="true">
+    <svg width="360" height="84" viewBox="0 0 360 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Traînée magique dorée -->
+      <path d="M5 55 Q 45 42, 85 52 T 155 48" stroke="#FDE047" stroke-width="2" stroke-dasharray="4 4" opacity="0.7"/>
+      <circle cx="18" cy="48" r="2.5" fill="#FFFBEB"/>
+      <circle cx="38" cy="56" r="2" fill="#FDE047"/>
+      <circle cx="62" cy="44" r="3" fill="#FDE047"/>
+
+      <!-- Traîneau du Père Noël -->
+      <g transform="translate(55, 22)">
+        <!-- Patins en or -->
+        <path d="M8 44 Q 45 46, 76 42 Q 86 40, 84 32" stroke="#FDE047" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M22 36 L 22 44 M 58 36 L 58 43" stroke="#FDE047" stroke-width="2.5"/>
+        <!-- Corps rouge et or du traîneau -->
+        <path d="M12 20 C 12 34, 24 38, 66 36 L 74 22 C 62 24, 52 28, 38 26 C 26 24, 20 14, 12 20 Z" fill="#DC2626" stroke="#FDE047" stroke-width="2"/>
+        <!-- Sac de cadeaux -->
+        <circle cx="26" cy="18" r="9" fill="#B45309" stroke="#FDE047" stroke-width="1.5"/>
+        <!-- Père Noël -->
+        <circle cx="48" cy="18" r="8" fill="#EF4444"/>
+        <!-- Tête & Barbe blanche -->
+        <circle cx="49" cy="9" r="5" fill="#FDE68A"/>
+        <path d="M46 11 Q 51 18, 55 11 Z" fill="#FFFFFF"/>
+        <!-- Bonnet rouge à pompon blanc -->
+        <path d="M44 7 Q 49 -2, 55 7 Z" fill="#DC2626"/>
+        <circle cx="43" cy="6" r="2.2" fill="#FFFFFF"/>
+      </g>
+
+      <!-- Rênes dorées reliant le traîneau aux cerfs -->
+      <path d="M126 38 Q 165 44, 205 36 T 285 34" stroke="#FDE047" stroke-width="1.4" opacity="0.85"/>
+
+      <!-- Cerf (Renne) 1 (arrière) -->
+      <g transform="translate(185, 22)">
+        <ellipse cx="22" cy="22" rx="13" ry="6.5" fill="#D97706" stroke="#FDE047" stroke-width="1.2"/>
+        <circle cx="34" cy="13" r="4.8" fill="#D97706" stroke="#FDE047" stroke-width="1.2"/>
+        <!-- Bois du cerf -->
+        <path d="M33 9 L 31 1 M 31 5 L 27 3 M 35 9 L 38 1 M 37 5 L 41 3" stroke="#FDE047" stroke-width="1.6" stroke-linecap="round"/>
+        <!-- Pattes en course -->
+        <path d="M13 27 L 6 38 M 18 28 L 15 40 M 28 27 L 35 38 M 32 26 L 40 35" stroke="#FDE047" stroke-width="2" stroke-linecap="round"/>
+      </g>
+
+      <!-- Cerf (Renne) 2 (devant avec nez rouge lumineux) -->
+      <g transform="translate(258, 18)">
+        <ellipse cx="24" cy="22" rx="14" ry="7" fill="#F59E0B" stroke="#FFFBEB" stroke-width="1.3"/>
+        <circle cx="37" cy="12" r="5.2" fill="#F59E0B" stroke="#FFFBEB" stroke-width="1.3"/>
+        <!-- Nez rouge de Rodolphe -->
+        <circle cx="42.5" cy="12.5" r="2.6" fill="#EF4444"/>
+        <!-- Bois du cerf -->
+        <path d="M35 8 L 33 0 M 33 4 L 29 2 M 38 8 L 41 0 M 40 4 L 44 2" stroke="#FFFBEB" stroke-width="1.7" stroke-linecap="round"/>
+        <!-- Pattes en course -->
+        <path d="M14 28 L 6 39 M 20 29 L 17 41 M 30 28 L 38 39 M 34 27 L 43 36" stroke="#FFFBEB" stroke-width="2.1" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 6 Boules de Noël Dorées suspendues en haut -->
+  <div class="ornament-wrap sway-a" style="left: 3%;" aria-hidden="true">
+    <div class="ornament-string" style="height: 44px;"></div>
+    <div class="ornament-cap"></div>
+    <div class="gold-ball" style="width: 38px; height: 38px;"></div>
+  </div>
+  <div class="ornament-wrap sway-b" style="left: 15%;" aria-hidden="true">
+    <div class="ornament-string" style="height: 82px;"></div>
+    <div class="ornament-cap"></div>
+    <div class="gold-ball" style="width: 48px; height: 48px;"></div>
+  </div>
+  <div class="ornament-wrap sway-a" style="left: 30%;" aria-hidden="true">
+    <div class="ornament-string" style="height: 32px;"></div>
+    <div class="ornament-cap"></div>
+    <div class="gold-ball" style="width: 28px; height: 28px;"></div>
+  </div>
+  <div class="ornament-wrap sway-b" style="right: 30%;" aria-hidden="true">
+    <div class="ornament-string" style="height: 36px;"></div>
+    <div class="ornament-cap"></div>
+    <div class="gold-ball" style="width: 30px; height: 30px;"></div>
+  </div>
+  <div class="ornament-wrap sway-a" style="right: 15%;" aria-hidden="true">
+    <div class="ornament-string" style="height: 78px;"></div>
+    <div class="ornament-cap"></div>
+    <div class="gold-ball" style="width: 46px; height: 46px;"></div>
+  </div>
+  <div class="ornament-wrap sway-b" style="right: 3%;" aria-hidden="true">
+    <div class="ornament-string" style="height: 48px;"></div>
+    <div class="ornament-cap"></div>
+    <div class="gold-ball" style="width: 36px; height: 36px;"></div>
+  </div>
+
+  <!-- Conteneur dynamique pour les boules d'or qui survolent et les fleurs qui bougent partout -->
+  <div id="magicDecorLayer" aria-hidden="true"></div>
+
+  <!-- Sapins de Noël illuminés en bas de l'écran -->
+  <div class="trees-ground" aria-hidden="true">
+    <!-- Sapin gauche -->
+    <svg width="135" height="175" viewBox="0 0 135 175" fill="none">
+      <rect x="58" y="145" width="18" height="28" rx="3" fill="#5C2D0C"/>
+      <polygon points="67,18 22,74 112,74" fill="#065F46" stroke="#FDE047" stroke-width="1.5"/>
+      <polygon points="67,52 14,112 120,112" fill="#047857" stroke="#FDE047" stroke-width="1.5"/>
+      <polygon points="67,86 6,150 128,150" fill="#064E3B" stroke="#FDE047" stroke-width="1.8"/>
+      <!-- Étoile au sommet -->
+      <polygon points="67,2 71,12 82,12 73,18 76,28 67,22 58,28 61,18 52,12 63,12" fill="#FDE047" class="twinkle"/>
+      <!-- Boules rouges & or sur le sapin -->
+      <circle cx="52" cy="62" r="5" fill="#FDE047" class="twinkle"/>
+      <circle cx="80" cy="65" r="5" fill="#EF4444"/>
+      <circle cx="42" cy="98" r="6" fill="#EF4444"/>
+      <circle cx="70" cy="94" r="5.5" fill="#FDE047" class="twinkle"/>
+      <circle cx="92" cy="102" r="5" fill="#FDE047"/>
+      <circle cx="32" cy="134" r="6.5" fill="#FDE047" class="twinkle"/>
+      <circle cx="66" cy="130" r="6.5" fill="#EF4444"/>
+      <circle cx="98" cy="136" r="6.5" fill="#FDE047"/>
+    </svg>
+
+    <!-- Petit sapin central gauche -->
+    <svg class="hidden sm:block" width="95" height="125" viewBox="0 0 135 175" fill="none">
+      <rect x="58" y="145" width="18" height="28" rx="3" fill="#5C2D0C"/>
+      <polygon points="67,24 24,80 110,80" fill="#047857" stroke="#FDE047" stroke-width="1.5"/>
+      <polygon points="67,64 12,148 122,148" fill="#065F46" stroke="#FDE047" stroke-width="1.5"/>
+      <polygon points="67,6 71,16 82,16 73,22 76,32 67,26 58,32 61,22 52,16 63,16" fill="#FDE047" class="twinkle"/>
+      <circle cx="55" cy="70" r="5" fill="#EF4444"/>
+      <circle cx="78" cy="108" r="6" fill="#FDE047" class="twinkle"/>
+      <circle cx="44" cy="126" r="6" fill="#EF4444"/>
+    </svg>
+
+    <!-- Petit sapin central droit -->
+    <svg class="hidden sm:block" width="95" height="125" viewBox="0 0 135 175" fill="none">
+      <rect x="58" y="145" width="18" height="28" rx="3" fill="#5C2D0C"/>
+      <polygon points="67,24 24,80 110,80" fill="#047857" stroke="#FDE047" stroke-width="1.5"/>
+      <polygon points="67,64 12,148 122,148" fill="#065F46" stroke="#FDE047" stroke-width="1.5"/>
+      <polygon points="67,6 71,16 82,16 73,22 76,32 67,26 58,32 61,22 52,16 63,16" fill="#FDE047" class="twinkle"/>
+      <circle cx="75" cy="70" r="5" fill="#FDE047" class="twinkle"/>
+      <circle cx="54" cy="108" r="6" fill="#EF4444"/>
+      <circle cx="88" cy="126" r="6" fill="#FDE047"/>
+    </svg>
+
+    <!-- Sapin droit -->
+    <svg width="135" height="175" viewBox="0 0 135 175" fill="none">
+      <rect x="58" y="145" width="18" height="28" rx="3" fill="#5C2D0C"/>
+      <polygon points="67,18 22,74 112,74" fill="#065F46" stroke="#FDE047" stroke-width="1.5"/>
+      <polygon points="67,52 14,112 120,112" fill="#047857" stroke="#FDE047" stroke-width="1.5"/>
+      <polygon points="67,86 6,150 128,150" fill="#064E3B" stroke="#FDE047" stroke-width="1.8"/>
+      <polygon points="67,2 71,12 82,12 73,18 76,28 67,22 58,28 61,18 52,12 63,12" fill="#FDE047" class="twinkle"/>
+      <circle cx="56" cy="64" r="5" fill="#EF4444"/>
+      <circle cx="82" cy="62" r="5" fill="#FDE047" class="twinkle"/>
+      <circle cx="44" cy="100" r="5.5" fill="#FDE047"/>
+      <circle cx="72" cy="95" r="6" fill="#EF4444"/>
+      <circle cx="94" cy="102" r="5" fill="#FDE047" class="twinkle"/>
+      <circle cx="34" cy="136" r="6.5" fill="#EF4444"/>
+      <circle cx="68" cy="132" r="6.5" fill="#FDE047" class="twinkle"/>
+      <circle cx="100" cy="134" r="6.5" fill="#EF4444"/>
+    </svg>
+  </div>
+
+  <!-- ÉCRAN D'OUVERTURE CADEAU (quand un lien est partagé avec un nom) -->
+  <div id="welcomeOverlay" class="hidden fixed inset-0 z-50 flex items-center justify-center p-5 bg-red-950/92 backdrop-blur-md">
+    <div class="card-festive rounded-3xl p-8 max-w-md w-full text-center space-y-6 relative overflow-hidden">
+      <div class="flex justify-center items-center gap-3">
+        <span class="text-4xl animate-bounce">🎄</span>
+        <div class="gold-ball w-16 h-16"></div>
+        <span class="text-4xl animate-bounce">🎁</span>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-amber-300 text-sm font-bold uppercase tracking-widest">Carte de Vœux Magique</p>
+        <h2 id="overlaySenderTitle" class="font-serif text-4xl font-bold gold-text leading-tight">
+          Un message pour vous !
+        </h2>
+      </div>
+
+      <button id="openGiftBtn" type="button"
+        class="btn-pulse w-full py-5 px-6 rounded-2xl bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-red-950 font-extrabold text-xl shadow-2xl flex items-center justify-center gap-3 active:scale-95 transition-transform cursor-pointer">
+        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+        <span>Ouvrir &amp; Écouter</span>
+      </button>
     </div>
+  </div>
 
-    <!-- ÉCRAN D'ACCUEIL CADEAU (S'affiche automatiquement quand on ouvre un lien avec ?de=Nom) -->
-    <div id="giftOverlay" class="hidden fixed inset-0 z-50 bg-crimsonDark/95 backdrop-blur-xl flex items-center justify-center p-5">
-        <div class="luxury-card w-full max-w-md rounded-3xl p-7 sm:p-9 text-center flex flex-col items-center">
-            <!-- Grande Boule Dorée Cadeau -->
-            <div class="mb-4">
-                <svg class="w-24 h-24 drop-shadow-[0_10px_25px_rgba(245,158,11,0.55)]" viewBox="0 0 96 96" fill="none">
-                    <circle cx="48" cy="10" r="5" stroke="#FDE68A" stroke-width="2.5"/>
-                    <rect x="40" y="15" width="16" height="9" rx="2" fill="#F59E0B" stroke="#FDE68A" stroke-width="1.2"/>
-                    <circle cx="48" cy="56" r="34" fill="url(#goldOrbGrad)"/>
-                    <path d="M17 50 Q48 65 79 50" stroke="#FFFBEB" stroke-opacity="0.6" stroke-width="2"/>
-                    <ellipse cx="35" cy="39" rx="7" ry="11" transform="rotate(-25 35 39)" fill="#FFFFFF" fill-opacity="0.55"/>
-                </svg>
-            </div>
+  <!-- CONTENU PRINCIPAL -->
+  <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 pt-24 pb-28">
+    <div class="w-full max-w-md space-y-5">
 
-            <span class="px-4 py-1.5 rounded-full bg-goldBright/20 border border-goldLight/50 text-goldLight text-sm font-bold uppercase tracking-wider mb-3">
-                🎁 Cadeau de Fête 2027
-            </span>
+      <!-- CARTE DE VŒUX -->
+      <section class="card-festive rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
 
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white leading-snug mb-2">
-                Carte de <span id="overlaySenderName" class="text-goldLight underline decoration-goldBright">...</span>
-            </h2>
-
-            <p class="text-ivory/90 text-base sm:text-lg mb-7">
-                Appuie sur le bouton doré pour voir et écouter tes vœux !
-            </p>
-
-            <!-- Gros bouton lumineux pour ouvrir et lancer automatiquement la voix + musique -->
-            <button id="openGiftBtn" type="button" class="btn-gold pulse-guide w-full min-h-[64px] rounded-2xl px-6 py-4 font-extrabold text-lg sm:text-xl flex items-center justify-center gap-3 cursor-pointer">
-                <svg class="w-7 h-7 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07l-1.41-1.41a3 3 0 000-4.24l1.41-1.42zm2.83-2.83a9 9 0 010 12.73l-1.41-1.41a7 7 0 000-9.9l1.41-1.42z"/>
-                </svg>
-                <span>Écouter &amp; Voir</span>
-            </button>
+        <!-- Badge Expéditeur -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-950/85 border border-amber-400/50 mb-4 shadow">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-300 animate-ping"></span>
+          <span id="senderBadge" class="text-sm font-bold text-amber-200 tracking-wide">
+            Vœux de Fête
+          </span>
         </div>
-    </div>
 
-    <!-- Barre Supérieure Ultra-Simple : Bouton Musique uniquement -->
-    <header class="relative z-20 w-full max-w-xl mx-auto px-4 pt-4 flex justify-center">
-        <button id="musicToggleBtn" type="button" class="sound-paused min-h-[48px] px-5 py-2 rounded-full bg-crimsonDark/85 border-2 border-goldLight/50 text-goldLight font-bold text-sm sm:text-base flex items-center gap-2.5 shadow-xl cursor-pointer active:scale-95 transition">
-            <!-- Icône Note de musique -->
-            <svg class="w-5 h-5 text-goldBright shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
-            </svg>
-            <span id="musicLabel">Musique : Off</span>
-            <span class="flex items-end gap-[3px] h-4 w-4 justify-center ml-1" aria-hidden="true">
-                <span class="sound-bar w-[3px] h-3.5 bg-goldLight rounded-full" style="animation-delay: 0s;"></span>
-                <span class="sound-bar w-[3px] h-4 bg-goldBright rounded-full" style="animation-delay: 0.2s;"></span>
-                <span class="sound-bar w-[3px] h-2.5 bg-goldLight rounded-full" style="animation-delay: 0.35s;"></span>
+        <!-- Titres -->
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold gold-text leading-tight">
+          Joyeux Noël
+        </h1>
+        <p class="font-serif italic text-2xl sm:text-3xl text-amber-200 mt-1">
+          &amp; Bonne Année 2027
+        </p>
+
+        <!-- Illustration centrale : Grappe de boules dorées + Fleur de Noël -->
+        <div class="my-4 flex justify-center items-center gap-3">
+          <span class="text-3xl">🌺</span>
+          <div class="relative flex items-center justify-center">
+            <div class="gold-ball w-12 h-12 -mr-2"></div>
+            <div class="gold-ball w-14 h-14 z-10 border border-amber-200/60"></div>
+            <div class="gold-ball w-12 h-12 -ml-2"></div>
+          </div>
+          <span class="text-3xl">🌺</span>
+        </div>
+
+        <!-- Message clair -->
+        <p id="cardMessage" class="text-base sm:text-lg text-amber-50/95 leading-relaxed font-medium px-1">
+          Que la magie de Noël et l'année <strong class="text-amber-300">2027</strong> vous apportent la santé, la paix et le bonheur.
+        </p>
+
+        <!-- Signature -->
+        <div class="mt-5 pt-4 border-t border-amber-400/25">
+          <p class="text-xs uppercase tracking-widest text-amber-300/80">De la part de</p>
+          <p id="cardSignature" class="font-serif italic text-2xl sm:text-3xl font-bold text-amber-300 mt-0.5">
+            Votre Ami(e)
+          </p>
+        </div>
+
+        <!-- GROS BOUTON VOCAL -->
+        <div class="mt-6">
+          <button id="speakBtn" type="button"
+            class="btn-pulse w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-red-950 font-extrabold text-lg sm:text-xl shadow-xl flex items-center justify-center gap-3 active:scale-95 transition-transform cursor-pointer">
+            <span id="speakIcon">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+              </svg>
             </span>
+            <span id="speakWave" class="hidden items-center gap-1 h-6">
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+            </span>
+            <span id="speakLabel">Écouter le message</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ZONE SIMPLE POUR METTRE SON NOM ET PARTAGER -->
+      <section class="card-festive rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-amber-300">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+          </div>
+          <input
+            id="nameInput"
+            type="text"
+            maxlength="40"
+            placeholder="Écris ton nom ici..."
+            aria-label="Écris ton nom ici"
+            class="w-full pl-12 pr-4 py-4 rounded-2xl bg-red-950/90 border-2 border-amber-400/50 text-white placeholder-amber-200/50 text-lg font-bold focus:outline-none focus:border-amber-300 transition"
+          />
+        </div>
+
+        <!-- Bouton WhatsApp -->
+        <button id="whatsappBtn" type="button"
+          class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-extrabold text-lg sm:text-xl shadow-lg flex items-center justify-center gap-3 active:scale-95 transition-transform cursor-pointer">
+          <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.184-1.359a9.926 9.926 0 004.847 1.258h.004c5.515 0 9.969-4.453 9.969-9.969 0-2.664-1.037-5.168-2.922-7.053A9.905 9.905 0 0012.031 2zm5.805 14.273c-.246.691-1.43 1.324-1.984 1.406-.508.074-1.148.105-1.855-.117-.426-.137-.973-.316-1.676-.621-2.949-1.273-4.875-4.242-5.023-4.438-.145-.195-1.199-1.594-1.199-3.043 0-1.449.758-2.16 1.027-2.453.27-.293.59-.367.785-.367.195 0 .391.004.562.012.18.008.422-.07.66.504.246.59.836 2.039.91 2.188.074.148.121.32.023.516-.098.195-.148.316-.293.488-.148.172-.309.383-.441.516-.148.145-.301.305-.129.598.172.293.762 1.258 1.637 2.039 1.125 1.004 2.074 1.316 2.367 1.461.293.148.465.125.637-.074.172-.195.734-.855.93-1.148.195-.293.391-.246.66-.148.27.098 1.719.812 2.012.957.293.148.488.223.562.344.074.125.074.715-.172 1.406z"/>
+          </svg>
+          <span>Envoyer sur WhatsApp</span>
         </button>
-    </header>
 
-    <!-- Contenu Principal Centré -->
-    <main class="relative z-20 w-full max-w-xl mx-auto px-4 py-5 flex-grow flex flex-col items-center justify-center gap-6">
+        <!-- Bouton secondaire -->
+        <button id="copyBtn" type="button"
+          class="w-full py-3 px-4 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/35 text-amber-200 font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+          </svg>
+          <span id="copyLabel">Copier le lien</span>
+        </button>
+      </section>
 
-        <!-- CARTE DE VŒUX VISUELLE -->
-        <section class="luxury-card w-full rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
-            
-            <!-- Illustration Centrale : Deux Boules de Noël Dorées -->
-            <div class="flex justify-center mb-3">
-                <svg class="w-20 h-20 drop-shadow-[0_8px_18px_rgba(245,158,11,0.5)]" viewBox="0 0 96 96" fill="none">
-                    <line x1="36" y1="4" x2="36" y2="25" stroke="#FDE68A" stroke-width="1.8"/>
-                    <line x1="62" y1="4" x2="62" y2="33" stroke="#FDE68A" stroke-width="1.8"/>
-                    <rect x="32" y="24" width="8" height="5" rx="1.5" fill="#FDE68A"/>
-                    <circle cx="36" cy="49" r="20" fill="url(#goldOrbGrad)"/>
-                    <ellipse cx="29" cy="40" rx="4" ry="6.5" transform="rotate(-25 29 40)" fill="#FFFFFF" fill-opacity="0.5"/>
-                    <rect x="58" y="32" width="8" height="5" rx="1.5" fill="#FDE68A"/>
-                    <circle cx="62" cy="57" r="20" fill="url(#goldOrbGrad)" stroke="#4A0404" stroke-width="1.2"/>
-                    <ellipse cx="55" cy="48" rx="4" ry="6.5" transform="rotate(-25 55 48)" fill="#FFFFFF" fill-opacity="0.5"/>
-                </svg>
-            </div>
-
-            <!-- Nom de celui qui souhaite les vœux (si présent) -->
-            <div id="senderBadge" class="hidden mb-3">
-                <div class="inline-block px-5 py-2 rounded-2xl bg-goldBright/25 border-2 border-goldLight text-white font-bold text-lg sm:text-xl shadow-md">
-                    ✨ <span id="senderNameText" class="text-goldLight"></span> ✨
-                </div>
-                <p class="text-goldLight text-sm sm:text-base font-semibold mt-1">
-                    te souhaite une merveilleuse fête !
-                </p>
-            </div>
-
-            <!-- Grand Titre Festif -->
-            <h1 class="font-serif text-4xl sm:text-5xl font-bold leading-tight text-gold-gradient mb-3">
-                Joyeux Noël &amp;<br>Bonne Année 2027
-            </h1>
-
-            <!-- Message court et simple -->
-            <p id="cardGreetingText" class="text-ivory text-base sm:text-lg font-medium leading-relaxed mb-6">
-                Que la joie, la paix et le bonheur remplissent ta maison en cette belle fête et toute l'année 2027 !
-            </p>
-
-            <!-- GROS BOUTON VOCAL : Lit la carte à voix haute en français -->
-            <button id="speakCardBtn" type="button" class="btn-gold w-full min-h-[60px] rounded-2xl px-5 py-3.5 font-extrabold text-base sm:text-lg flex items-center justify-center gap-3 cursor-pointer">
-                <svg class="w-7 h-7 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-                </svg>
-                <span id="speakBtnLabel">Écouter le message</span>
-            </button>
-        </section>
-
-        <!-- ZONE ULTRA-SIMPLE POUR METTRE SON NOM ET PARTAGER -->
-        <section id="createCardBox" class="luxury-card w-full rounded-3xl p-6 sm:p-7 flex flex-col gap-4">
-            <div class="text-center">
-                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-goldLight">
-                    Envoie cette carte à ton nom
-                </h2>
-            </div>
-
-            <!-- Champ unique géant avec grande icône Personne / Crayon -->
-            <div class="relative flex items-center">
-                <span class="absolute left-4 text-goldLight pointer-events-none">
-                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                    </svg>
-                </span>
-                <input 
-                    type="text" 
-                    id="nameInput" 
-                    maxlength="45"
-                    placeholder="Ton nom ici..." 
-                    aria-label="Ton nom ici"
-                    class="w-full min-h-[62px] rounded-2xl bg-crimsonDark/90 border-2 border-goldLight/60 focus:border-goldLight pl-14 pr-12 py-3.5 text-white placeholder-goldLight/60 font-bold text-lg sm:text-xl focus:outline-none focus:ring-4 focus:ring-goldLight/25 transition"
-                >
-                <!-- Bouton Croix pour effacer facilement -->
-                <button type="button" id="clearBtn" aria-label="Effacer le nom" class="hidden absolute right-3 w-10 h-10 rounded-full bg-rubyVelvet text-goldLight flex items-center justify-center hover:bg-rubyRich cursor-pointer">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
-
-            <!-- BOUTON WHATSAPP MASSIF -->
-            <button 
-                type="button" 
-                id="whatsappBtn"
-                class="w-full min-h-[64px] rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] active:scale-[0.98] text-crimsonDark font-extrabold text-lg sm:text-xl px-6 py-4 shadow-xl shadow-[#25D366]/30 transition flex items-center justify-center gap-3 cursor-pointer"
-            >
-                <svg class="w-8 h-8 fill-current shrink-0" viewBox="0 0 24 24">
-                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
-                    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.5l4.633-1.466A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-2.15 0-4.145-.693-5.772-1.868l-.414-.298-2.963.937.953-2.885-.324-.428A9.775 9.775 0 012.182 12c0-5.414 4.404-9.818 9.818-9.818 5.414 0 9.818 4.404 9.818 9.818 0 5.414-4.404 9.818-9.818 9.818z"/>
-                </svg>
-                <span>Envoyer sur WhatsApp</span>
-            </button>
-
-            <!-- Bouton Secondaire : Copier le lien -->
-            <button 
-                type="button" 
-                id="copyBtn"
-                class="w-full min-h-[56px] rounded-2xl bg-crimsonDark/80 hover:bg-rubyVelvet/70 border-2 border-goldLight/45 text-goldLight font-bold text-base sm:text-lg px-5 py-3 transition flex items-center justify-center gap-2.5 cursor-pointer active:scale-[0.98]"
-            >
-                <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
-                </svg>
-                <span>Copier le lien</span>
-            </button>
-        </section>
-    </main>
-
-    <!-- Message visuel de confirmation (Toast) -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
-        <div class="flex items-center gap-3 px-6 py-3.5 rounded-full bg-crimsonDark border-2 border-goldLight text-goldLight font-bold text-base shadow-2xl">
-            <svg class="w-6 h-6 text-[#25D366] shrink-0" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-            </svg>
-            <span id="toastText">Lien copié !</span>
-        </div>
     </div>
+  </main>
 
-    <script>
-        (function() {
-            // =================================================================
-            // 1. AUDIO : BOÎTE À MUSIQUE DE NOËL + VOIX FRANÇAISE (SPEECH API)
-            // =================================================================
-            let audioCtx = null;
-            let isMusicOn = false;
-            let melodyTimeout = null;
-            let noteIdx = 0;
+  <!-- PIED DE PAGE FESTIF -->
+  <footer class="footer-chic relative z-20 text-center py-5 px-4 pb-24 sm:pb-6">
+    <p class="text-xs sm:text-sm text-amber-100/85 tracking-wide">
+      Joyeux Noël &amp; Bonne Année 2027 • Créé avec soin par
+      <span class="font-serif italic font-bold text-lg sm:text-xl gold-text ml-1">Jonath-Bk</span>
+    </p>
+  </footer>
 
-            const musicToggleBtn = document.getElementById('musicToggleBtn');
-            const musicLabel = document.getElementById('musicLabel');
-            const speakCardBtn = document.getElementById('speakCardBtn');
-            const speakBtnLabel = document.getElementById('speakBtnLabel');
+  <script>
+    // =========================================================
+    // 1. GÉNÉRATION DES BOULES D'OR VOLANTES & FLEURS ANIMÉES
+    // =========================================================
+    (function generateMagicDecor() {
+      const layer = document.getElementById('magicDecorLayer');
 
-            // Mélodie douce : "We Wish You a Merry Christmas"
-            const MELODY = [
-                { f: 392.00, d: 360 }, { f: 523.25, d: 360 }, { f: 523.25, d: 190 },
-                { f: 587.33, d: 190 }, { f: 523.25, d: 190 }, { f: 493.88, d: 190 },
-                { f: 440.00, d: 360 }, { f: 440.00, d: 360 },
-                { f: 440.00, d: 360 }, { f: 587.33, d: 360 }, { f: 587.33, d: 190 },
-                { f: 659.25, d: 190 }, { f: 587.33, d: 190 }, { f: 523.25, d: 190 },
-                { f: 493.88, d: 360 }, { f: 392.00, d: 360 },
-                { f: 392.00, d: 360 }, { f: 659.25, d: 360 }, { f: 659.25, d: 190 },
-                { f: 698.46, d: 190 }, { f: 659.25, d: 190 }, { f: 587.33, d: 190 },
-                { f: 523.25, d: 360 }, { f: 440.00, d: 360 },
-                { f: 392.00, d: 190 }, { f: 392.00, d: 190 }, { f: 440.00, d: 360 },
-                { f: 587.33, d: 360 }, { f: 493.88, d: 360 }, { f: 523.25, d: 780 },
-                { f: 0, d: 450 }
-            ];
+      // 10 boules dorées qui survolent partout sur l'écran
+      const orbs = [
+        { top: '14%', left: '8%', size: 22, dx: '26px', dy: '-24px', dur: '7s' },
+        { top: '24%', right: '7%', size: 26, dx: '-28px', dy: '22px', dur: '8.5s' },
+        { top: '42%', left: '5%', size: 18, dx: '20px', dy: '30px', dur: '6.5s' },
+        { top: '52%', right: '6%', size: 24, dx: '-22px', dy: '-28px', dur: '9s' },
+        { top: '68%', left: '9%', size: 28, dx: '30px', dy: '-20px', dur: '8s' },
+        { top: '76%', right: '9%', size: 20, dx: '-24px', dy: '24px', dur: '7.5s' },
+        { top: '18%', left: '48%', size: 16, dx: '18px', dy: '-18px', dur: '6s' },
+        { top: '84%', left: '28%', size: 22, dx: '22px', dy: '-26px', dur: '8.2s' },
+        { top: '82%', right: '26%', size: 20, dx: '-20px', dy: '-22px', dur: '7.8s' },
+        { top: '34%', left: '86%', size: 16, dx: '-18px', dy: '20px', dur: '6.8s' }
+      ];
 
-            function initAudio() {
-                if (!audioCtx) {
-                    const Ctx = window.AudioContext || window.webkitAudioContext;
-                    audioCtx = new Ctx();
-                }
-                if (audioCtx.state === 'suspended') {
-                    audioCtx.resume();
-                }
-            }
+      orbs.forEach(o => {
+        const el = document.createElement('div');
+        el.className = 'floating-gold-orb';
+        el.style.width = o.size + 'px';
+        el.style.height = o.size + 'px';
+        el.style.top = o.top;
+        if (o.left) el.style.left = o.left;
+        if (o.right) el.style.right = o.right;
+        el.style.setProperty('--dx', o.dx);
+        el.style.setProperty('--dy', o.dy);
+        el.style.setProperty('--dur', o.dur);
+        layer.appendChild(el);
+      });
 
-            function playChimeNote(freq, durMs, vol = 0.065) {
-                if (!freq || !audioCtx) return;
-                const now = audioCtx.currentTime;
-                const sec = Math.max(durMs / 1000, 0.35);
+      // Fleurs de Noël (Poinsettias rouge et or) qui bougent partout
+      const flowerSVG = `
+        <svg viewBox="0 0 64 64" width="100%" height="100%" fill="none">
+          <g transform="translate(32,32)">
+            <ellipse rx="7" ry="24" fill="#DC2626" stroke="#FDE047" stroke-width="1.3" transform="rotate(0)"/>
+            <ellipse rx="7" ry="24" fill="#B91C1C" stroke="#FDE047" stroke-width="1.3" transform="rotate(45)"/>
+            <ellipse rx="7" ry="24" fill="#DC2626" stroke="#FDE047" stroke-width="1.3" transform="rotate(90)"/>
+            <ellipse rx="7" ry="24" fill="#B91C1C" stroke="#FDE047" stroke-width="1.3" transform="rotate(135)"/>
+            <circle r="6.5" fill="#FDE047"/>
+            <circle cx="-2" cy="-2" r="1.5" fill="#78350F"/>
+            <circle cx="2" cy="-1.5" r="1.5" fill="#78350F"/>
+            <circle cx="0" cy="2.5" r="1.5" fill="#78350F"/>
+          </g>
+        </svg>`;
 
-                const osc1 = audioCtx.createOscillator();
-                const osc2 = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                const gain2 = audioCtx.createGain();
+      const flowers = [
+        { top: '12%', left: '22%', size: 42, fdx: '24px', fdy: '18px', fdur: '6.5s' },
+        { top: '15%', right: '21%', size: 44, fdx: '-24px', fdy: '20px', fdur: '7.2s' },
+        { top: '36%', left: '3%', size: 48, fdx: '22px', fdy: '-25px', fdur: '6.8s' },
+        { top: '44%', right: '3%', size: 46, fdx: '-22px', fdy: '-20px', fdur: '7.5s' },
+        { top: '63%', left: '4%', size: 44, fdx: '26px', fdy: '22px', fdur: '6.2s' },
+        { top: '67%', right: '4%', size: 48, fdx: '-26px', fdy: '18px', fdur: '7.8s' },
+        { top: '86%', left: '18%', size: 40, fdx: '18px', fdy: '-22px', fdur: '6.4s' },
+        { top: '85%', right: '18%', size: 42, fdx: '-20px', fdy: '-20px', fdur: '7s' }
+      ];
 
-                osc1.type = 'sine';
-                osc1.frequency.setValueAtTime(freq, now);
+      flowers.forEach(f => {
+        const el = document.createElement('div');
+        el.className = 'floating-flower';
+        el.style.width = f.size + 'px';
+        el.style.height = f.size + 'px';
+        el.style.top = f.top;
+        if (f.left) el.style.left = f.left;
+        if (f.right) el.style.right = f.right;
+        el.style.setProperty('--fdx', f.fdx);
+        el.style.setProperty('--fdy', f.fdy);
+        el.style.setProperty('--fdur', f.fdur);
+        el.innerHTML = flowerSVG;
+        layer.appendChild(el);
+      });
+    })();
 
-                osc2.type = 'triangle';
-                osc2.frequency.setValueAtTime(freq * 2, now);
+    // =========================================================
+    // 2. NEIGE BLANCHE ABONDANTE + PAILLETTES D'OR (CANVAS)
+    // =========================================================
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
 
-                gain.gain.setValueAtTime(0.0001, now);
-                gain.gain.linearRampToValueAtTime(vol, now + 0.02);
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + sec + 0.4);
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
 
-                gain2.gain.setValueAtTime(0.0001, now);
-                gain2.gain.linearRampToValueAtTime(vol * 0.2, now + 0.015);
-                gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+    const particles = [];
+    for (let i = 0; i < 115; i++) {
+      const isGold = i % 5 === 0; // 80% de vraie neige blanche + 20% paillettes d'or
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: isGold ? (Math.random() * 2.5 + 1.5) : (Math.random() * 4.2 + 1.8),
+        vy: isGold ? (Math.random() * 0.9 + 0.4) : (Math.random() * 1.4 + 0.6),
+        vx: (Math.random() - 0.5) * 0.7,
+        isGold,
+        alpha: isGold ? (Math.random() * 0.5 + 0.4) : (Math.random() * 0.65 + 0.35),
+        wobble: Math.random() * Math.PI * 2
+      });
+    }
 
-                osc1.connect(gain);
-                osc2.connect(gain2);
-                gain2.connect(gain);
-                gain.connect(audioCtx.destination);
+    function animateSnow() {
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particles) {
+        p.wobble += 0.02;
+        p.y += p.vy;
+        p.x += p.vx + Math.sin(p.wobble) * 0.45;
 
-                osc1.start(now);
-                osc2.start(now);
-                osc1.stop(now + sec + 0.45);
-                osc2.stop(now + 0.3);
-            }
+        if (p.y > height + 10) { p.y = -10; p.x = Math.random() * width; }
+        if (p.x > width + 10) p.x = -10;
+        if (p.x < -10) p.x = width + 10;
 
-            function playTapBell() {
-                try {
-                    initAudio();
-                    playChimeNote(1046.5, 160, 0.05);
-                    setTimeout(() => playChimeNote(1318.5, 240, 0.045), 80);
-                } catch (e) {}
-            }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        if (p.isGold) {
+          ctx.fillStyle = `rgba(253, 224, 71, ${p.alpha})`;
+        } else {
+          ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
+        }
+        ctx.fill();
+      }
+      requestAnimationFrame(animateSnow);
+    }
+    animateSnow();
 
-            function loopMelody() {
-                if (!isMusicOn) return;
-                const note = MELODY[noteIdx];
-                playChimeNote(note.f, note.d, 0.055);
-                noteIdx = (noteIdx + 1) % MELODY.length;
-                melodyTimeout = setTimeout(loopMelody, note.d);
-            }
+    // =========================================================
+    // 3. PERSONNALISATION PAR URL (?de=Nom)
+    // =========================================================
+    const nameInput = document.getElementById('nameInput');
+    const senderBadge = document.getElementById('senderBadge');
+    const cardSignature = document.getElementById('cardSignature');
+    const cardMessage = document.getElementById('cardMessage');
+    const welcomeOverlay = document.getElementById('welcomeOverlay');
+    const overlaySenderTitle = document.getElementById('overlaySenderTitle');
+    const openGiftBtn = document.getElementById('openGiftBtn');
 
-            function startMusic() {
-                initAudio();
-                if (isMusicOn) return;
-                isMusicOn = true;
-                musicToggleBtn.classList.remove('sound-paused');
-                musicLabel.textContent = 'Musique : On';
-                loopMelody();
-            }
+    function getSenderFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = params.get('de') || params.get('from') || '';
+      return raw.trim().slice(0, 40);
+    }
 
-            function stopMusic() {
-                isMusicOn = false;
-                clearTimeout(melodyTimeout);
-                musicToggleBtn.classList.add('sound-paused');
-                musicLabel.textContent = 'Musique : Off';
-            }
+    function updateDisplay(name) {
+      const clean = name.trim();
+      if (clean) {
+        senderBadge.textContent = `${clean} vous souhaite de joyeuses fêtes`;
+        cardSignature.textContent = clean;
+        cardMessage.innerHTML = `<strong class="text-amber-300">${escapeHtml(clean)}</strong> vous souhaite un très Joyeux Noël et une merveilleuse année <strong class="text-amber-300">2027</strong> remplie de santé, de paix et de bonheur.`;
+      } else {
+        senderBadge.textContent = 'Vœux de Fête';
+        cardSignature.textContent = 'Votre Ami(e)';
+        cardMessage.innerHTML = `Que la magie de Noël et l'année <strong class="text-amber-300">2027</strong> vous apportent la santé, la paix et le bonheur.`;
+      }
+    }
 
-            musicToggleBtn.addEventListener('click', () => {
-                if (isMusicOn) {
-                    stopMusic();
-                } else {
-                    startMusic();
-                }
-            });
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
 
-            // Lecture vocale en français (Synthèse vocale intégrée)
-            function speakGreeting(senderName) {
-                playTapBell();
-                if (!('speechSynthesis' in window)) {
-                    showToast('Lecture audio activée');
-                    return;
-                }
+    const initialName = getSenderFromURL();
+    if (initialName) {
+      nameInput.value = initialName;
+      updateDisplay(initialName);
+      overlaySenderTitle.textContent = `${initialName} vous a envoyé un message !`;
+      welcomeOverlay.classList.remove('hidden');
+    }
 
-                window.speechSynthesis.cancel();
+    nameInput.addEventListener('input', () => {
+      updateDisplay(nameInput.value);
+      const url = new URL(window.location.href);
+      if (nameInput.value.trim()) {
+        url.searchParams.set('de', nameInput.value.trim());
+      } else {
+        url.searchParams.delete('de');
+      }
+      window.history.replaceState({}, '', url.toString());
+    });
 
-                const spokenText = senderName
-                    ? `Joyeux Noël et Bonne Année 2027 ! ${senderName} vous souhaite une merveilleuse fête, remplie de joie, de paix et de bonheur !`
-                    : `Joyeux Noël et Bonne Année 2027 ! Que la joie, la paix et le bonheur remplissent votre maison !`;
+    // =========================================================
+    // 4. SONORISATION CORRIGÉE POUR LE WEB EN LIGNE (HTTPS/MOBILE)
+    // =========================================================
+    let audioCtx = null;
+    let musicTimer = null;
+    let isSpeaking = false;
+    let cachedFrenchVoice = null;
 
-                const utterance = new SpeechSynthesisUtterance(spokenText);
-                utterance.lang = 'fr-FR';
-                utterance.rate = 0.94;
-                utterance.pitch = 1.05;
+    // Charger les voix françaises dès qu'elles sont prêtes sur le navigateur en ligne
+    function loadFrenchVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (voices.length > 0) {
+        cachedFrenchVoice =
+          voices.find(v => v.lang.toLowerCase().startsWith('fr') && (v.name.includes('Google') || v.name.includes('Microsoft') || v.name.includes('Natural'))) ||
+          voices.find(v => v.lang.toLowerCase().startsWith('fr')) ||
+          null;
+      }
+    }
+    if ('speechSynthesis' in window) {
+      loadFrenchVoice();
+      window.speechSynthesis.onvoiceschanged = loadFrenchVoice;
+    }
 
-                // Choisir une voix française si disponible
-                const voices = window.speechSynthesis.getVoices();
-                const frVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('fr'));
-                if (frVoice) {
-                    utterance.voice = frVoice;
-                }
+    // Déverrouiller l'audio au premier toucher sur mobile/navigateur en ligne
+    function unlockAudio() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass) {
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+    }
+    ['touchstart', 'pointerdown', 'click'].forEach(evt => {
+      window.addEventListener(evt, unlockAudio, { once: false, passive: true });
+    });
 
-                utterance.onstart = () => {
-                    speakBtnLabel.textContent = 'Lecture en cours...';
-                };
-                utterance.onend = () => {
-                    speakBtnLabel.textContent = 'Écouter le message';
-                };
-                utterance.onerror = () => {
-                    speakBtnLabel.textContent = 'Écouter le message';
-                };
+    // Mélodie "We Wish You a Merry Christmas"
+    const melody = [
+      [261.63, 0.35], [349.23, 0.35], [349.23, 0.18], [392.00, 0.18], [349.23, 0.18], [329.63, 0.18],
+      [293.66, 0.35], [293.66, 0.35], [293.66, 0.35], [392.00, 0.35], [392.00, 0.18], [440.00, 0.18],
+      [392.00, 0.18], [349.23, 0.18], [329.63, 0.35], [261.63, 0.35], [261.63, 0.35], [440.00, 0.35],
+      [440.00, 0.18], [493.88, 0.18], [440.00, 0.18], [392.00, 0.18], [349.23, 0.35], [293.66, 0.35],
+      [261.63, 0.18], [261.63, 0.18], [293.66, 0.35], [392.00, 0.35], [329.63, 0.35], [349.23, 0.7]
+    ];
 
-                window.speechSynthesis.speak(utterance);
-            }
+    function playBell(freq, dur, vol = 0.09) {
+      unlockAudio();
+      if (!audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
 
-            // =================================================================
-            // 2. LOGIQUE SIMPLE DE NOM, LIEN ET PARTAGE
-            // =================================================================
-            const nameInput = document.getElementById('nameInput');
-            const clearBtn = document.getElementById('clearBtn');
-            const senderBadge = document.getElementById('senderBadge');
-            const senderNameText = document.getElementById('senderNameText');
-            const whatsappBtn = document.getElementById('whatsappBtn');
-            const copyBtn = document.getElementById('copyBtn');
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
 
-            const giftOverlay = document.getElementById('giftOverlay');
-            const overlaySenderName = document.getElementById('overlaySenderName');
-            const openGiftBtn = document.getElementById('openGiftBtn');
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq * 2, now);
 
-            const toast = document.getElementById('toast');
-            const toastText = document.getElementById('toastText');
-            let toastTimer;
+        // Baisse automatiquement le volume de la musique pendant que la voix parle
+        const finalVol = isSpeaking ? vol * 0.35 : vol;
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(finalVol, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.35);
 
-            function showToast(msg) {
-                toastText.textContent = msg;
-                toast.classList.remove('opacity-0', 'translate-y-4');
-                toast.classList.add('opacity-100', 'translate-y-0');
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => {
-                    toast.classList.remove('opacity-100', 'translate-y-0');
-                    toast.classList.add('opacity-0', 'translate-y-4');
-                }, 2800);
-            }
+        osc.connect(gain);
+        osc2.connect(gain);
+        gain.connect(audioCtx.destination);
 
-            function cleanName(val) {
-                return val.replace(/\s+/g, ' ').trim();
-            }
+        osc.start(now);
+        osc2.start(now);
+        osc.stop(now + dur + 0.4);
+        osc2.stop(now + dur + 0.4);
+      } catch (e) {}
+    }
 
-            function getShareUrl() {
-                const url = new URL(window.location.href.split('?')[0]);
-                const name = cleanName(nameInput.value);
-                if (name) {
-                    url.searchParams.set('de', name);
-                }
-                return url.toString();
-            }
+    function startBackgroundMusic() {
+      unlockAudio();
+      if (musicTimer) return;
+      let idx = 0;
+      function nextNote() {
+        const [freq, dur] = melody[idx % melody.length];
+        playBell(freq, dur, 0.08);
+        idx++;
+        musicTimer = setTimeout(nextNote, dur * 1000 + 80);
+      }
+      nextNote();
+    }
 
-            function updateCard() {
-                const name = cleanName(nameInput.value);
-                clearBtn.classList.toggle('hidden', nameInput.value.length === 0);
+    const speakBtn = document.getElementById('speakBtn');
+    const speakIcon = document.getElementById('speakIcon');
+    const speakWave = document.getElementById('speakWave');
+    const speakLabel = document.getElementById('speakLabel');
 
-                if (name) {
-                    senderBadge.classList.remove('hidden');
-                    senderNameText.textContent = name;
-                    document.title = `${name} — Joyeux Noël & Bonne Année 2027`;
-                } else {
-                    senderBadge.classList.add('hidden');
-                    document.title = 'Joyeux Noël & Bonne Année 2027';
-                }
-            }
+    function setSpeakingUI(active) {
+      isSpeaking = active;
+      if (active) {
+        speakIcon.classList.add('hidden');
+        speakWave.classList.remove('hidden');
+        speakWave.classList.add('flex');
+        speakLabel.textContent = 'Lecture en cours...';
+      } else {
+        speakIcon.classList.remove('hidden');
+        speakWave.classList.add('hidden');
+        speakWave.classList.remove('flex');
+        speakLabel.textContent = 'Écouter le message';
+      }
+    }
 
-            nameInput.addEventListener('input', updateCard);
+    function speakWishes() {
+      unlockAudio();
+      startBackgroundMusic();
+      // Petit tintement immédiat pour confirmer le clic
+      playBell(523.25, 0.25, 0.12);
 
-            clearBtn.addEventListener('click', () => {
-                nameInput.value = '';
-                updateCard();
-                nameInput.focus();
-            });
+      const sender = nameInput.value.trim();
+      const textToRead = sender
+        ? `Bonjour ! ${sender} vous souhaite un très Joyeux Noël et une merveilleuse année deux mille vingt-sept, remplie de santé, de paix et de bonheur !`
+        : `Joyeux Noël et Bonne Année deux mille vingt-sept ! Que cette fête vous apporte la santé, la paix et le bonheur.`;
 
-            speakCardBtn.addEventListener('click', () => {
-                const currentName = cleanName(nameInput.value);
-                speakGreeting(currentName);
-            });
+      if (!('speechSynthesis' in window)) {
+        setSpeakingUI(true);
+        setTimeout(() => setSpeakingUI(false), 4500);
+        return;
+      }
 
-            // Bouton Partage WhatsApp
-            whatsappBtn.addEventListener('click', () => {
-                playTapBell();
-                const name = cleanName(nameInput.value);
-                const shareUrl = getShareUrl();
+      try {
+        window.speechSynthesis.cancel();
+        loadFrenchVoice();
 
-                if (!name) {
-                    nameInput.focus();
-                    showToast('Écris d’abord ton nom au-dessus !');
-                    return;
-                }
+        const utterance = new SpeechSynthesisUtterance(textToRead);
+        utterance.lang = 'fr-FR';
+        utterance.rate = 0.94;
+        utterance.pitch = 1.05;
+        utterance.volume = 1.0;
+        if (cachedFrenchVoice) {
+          utterance.voice = cachedFrenchVoice;
+        }
 
-                const message = `🎄✨ *${name}* t'envoie une carte de fête pour Noël et Bonne Année 2027 ! 🥂🎁\n\nAppuie ici pour voir et écouter :\n${shareUrl}`;
-                const waLink = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
-                window.open(waLink, '_blank', 'noopener,noreferrer');
-            });
+        utterance.onstart = () => setSpeakingUI(true);
+        utterance.onend = () => setSpeakingUI(false);
+        utterance.onerror = () => setSpeakingUI(false);
 
-            // Bouton Copier le lien
-            copyBtn.addEventListener('click', () => {
-                playTapBell();
-                const shareUrl = getShareUrl();
+        setSpeakingUI(true);
+        // Léger délai de 80ms après cancel() pour éviter un bug Chrome/Safari en ligne
+        setTimeout(() => {
+          window.speechSynthesis.speak(utterance);
+        }, 80);
+      } catch (err) {
+        setSpeakingUI(false);
+      }
+    }
 
-                const tempInput = document.createElement('input');
-                tempInput.value = shareUrl;
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                tempInput.setSelectionRange(0, 99999);
+    speakBtn.addEventListener('click', () => {
+      if (isSpeaking && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        setSpeakingUI(false);
+      } else {
+        speakWishes();
+      }
+    });
 
-                let copied = false;
-                try {
-                    copied = document.execCommand('copy');
-                } catch (e) {}
-                document.body.removeChild(tempInput);
+    openGiftBtn.addEventListener('click', () => {
+      welcomeOverlay.classList.add('hidden');
+      speakWishes();
+    });
 
-                if (copied) {
-                    showToast('Lien copié !');
-                } else if (navigator.clipboard) {
-                    navigator.clipboard.writeText(shareUrl).then(() => showToast('Lien copié !'));
-                }
-            });
+    // =========================================================
+    // 5. PARTAGE WHATSAPP & COPIE DU LIEN
+    // =========================================================
+    function buildShareURL() {
+      const url = new URL(window.location.href);
+      const sender = nameInput.value.trim();
+      if (sender) {
+        url.searchParams.set('de', sender);
+      } else {
+        url.searchParams.delete('de');
+      }
+      return url.toString();
+    }
 
-            // Vérification du lien reçu (?de=Nom ou ?from=Nom)
-            function checkIncomingGift() {
-                const params = new URLSearchParams(window.location.search);
-                const incomingName = params.get('de') || params.get('from');
+    document.getElementById('whatsappBtn').addEventListener('click', () => {
+      playBell(659.25, 0.25, 0.12);
+      const link = buildShareURL();
+      const sender = nameInput.value.trim();
+      const text = sender
+        ? `🎄✨ *${sender}* vous souhaite un Joyeux Noël et une Bonne Année 2027 ! Ouvrez et écoutez votre carte ici :\n${link}`
+        : `🎄✨ Joyeux Noël et Bonne Année 2027 ! Ouvrez et écoutez votre carte ici :\n${link}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
 
-                if (incomingName) {
-                    const cleaned = cleanName(incomingName).slice(0, 45);
-                    if (cleaned) {
-                        nameInput.value = cleaned;
-                        updateCard();
-                        overlaySenderName.textContent = cleaned;
-                        giftOverlay.classList.remove('hidden');
-
-                        openGiftBtn.addEventListener('click', () => {
-                            giftOverlay.classList.add('hidden');
-                            startMusic();
-                            speakGreeting(cleaned);
-                        });
-                    }
-                }
-            }
-
-            // =================================================================
-            // 3. PLUIE DE PAILLETTES D'OR SCINTILLANTES
-            // =================================================================
-            const canvas = document.getElementById('goldCanvas');
-            const ctx = canvas.getContext('2d');
-            let sparkles = [];
-
-            function resizeCanvas() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-
-            function initSparkles() {
-                const total = Math.min(Math.floor(window.innerWidth / 15), 65);
-                sparkles = [];
-                for (let i = 0; i < total; i++) {
-                    sparkles.push({
-                        x: Math.random() * canvas.width,
-                        y: Math.random() * canvas.height,
-                        r: Math.random() * 2.4 + 1,
-                        vy: Math.random() * 0.65 + 0.25,
-                        vx: (Math.random() - 0.5) * 0.35,
-                        phase: Math.random() * Math.PI * 2
-                    });
-                }
-            }
-
-            function renderSparkles() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                for (const s of sparkles) {
-                    s.y += s.vy;
-                    s.x += s.vx;
-                    s.phase += 0.03;
-
-                    if (s.y > canvas.height + 5) {
-                        s.y = -5;
-                        s.x = Math.random() * canvas.width;
-                    }
-
-                    const alpha = 0.4 + 0.5 * Math.sin(s.phase);
-                    ctx.beginPath();
-                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(253, 230, 138, ${alpha})`;
-                    ctx.shadowBlur = 6;
-                    ctx.shadowColor = 'rgba(245, 158, 11, 0.7)';
-                    ctx.fill();
-                }
-                ctx.shadowBlur = 0;
-                requestAnimationFrame(renderSparkles);
-            }
-
-            window.addEventListener('resize', () => {
-                resizeCanvas();
-                initSparkles();
-            });
-
-            window.addEventListener('load', () => {
-                if ('speechSynthesis' in window) {
-                    window.speechSynthesis.getVoices();
-                }
-                checkIncomingGift();
-                resizeCanvas();
-                initSparkles();
-                renderSparkles();
-            });
-        })();
-    </script>
+    const copyBtn = document.getElementById('copyBtn');
+    const copyLabel = document.getElementById('copyLabel');
+    copyBtn.addEventListener('click', async () => {
+      playBell(587.33, 0.25, 0.12);
+      const link = buildShareURL();
+      try {
+        await navigator.clipboard.writeText(link);
+        copyLabel.textContent = 'Lien copié !';
+        setTimeout(() => { copyLabel.textContent = 'Copier le lien'; }, 2500);
+      } catch (e) {
+        prompt('Copiez ce lien :', link);
+      }
+    });
+  </script>
 </body>
 </html>
